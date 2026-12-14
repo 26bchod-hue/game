@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новорічний переполох — Театральна варта</title>
+<style>
+:root{--gold:#f8d77a;--gold2:#c58b31;--red:#641c2b;--deep:#190d19;--cream:#fff1cf;--green:#245b42}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#573044 0,#1b1020 58%,#0c0911 100%);color:var(--cream);font-family:Georgia,'Trebuchet MS',serif;min-height:100vh;display:grid;place-items:center;padding:16px}
+button{font:inherit;cursor:pointer;border:1px solid #e5bd65;color:#351522;background:linear-gradient(#ffe9a6,#d49a43);border-radius:12px;padding:10px 16px;font-weight:bold;box-shadow:0 4px 0 #70451e,0 7px 18px #0006;transition:.12s}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:active{transform:translateY(2px);box-shadow:0 2px 0 #70451e}
+button.secondary{background:linear-gradient(#75404a,#3b1828);color:#ffedc2;border-color:#c99b58;box-shadow:0 4px 0 #210d18}
+#app{width:min(1180px,100%);border:3px solid #b9823c;border-radius:20px;overflow:hidden;background:#24121d;box-shadow:0 0 0 5px #4a2630,0 25px 80px #000b;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:linear-gradient(90deg,#351521,#6a2633,#351521);border-bottom:2px solid #d4a451}
+.brand{font-size:clamp(17px,3vw,25px);font-weight:bold;color:#ffe6a1;text-shadow:0 2px #541b26}.stats{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.stat{background:#1c111b;border:1px solid #9e713e;border-radius:10px;padding:7px 11px;font-size:14px;white-space:nowrap}.stat b{color:#ffdc7a}
+#stage{height:min(65vw,590px);min-height:420px;position:relative;overflow:hidden;background:linear-gradient(#19172a 0%,#29354a 42%,#6d4b4c 72%,#35202a 100%)}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,#ffe7a533,transparent 43%),repeating-linear-gradient(90deg,transparent 0 8%,#140d1a55 8.2% 8.7%);pointer-events:none}
+.proscenium{position:absolute;inset:0 0 auto;height:100%;border:16px solid #8e5b32;border-bottom:0;box-shadow:inset 0 0 0 5px #f0c66b;pointer-events:none}
+.curtain{position:absolute;top:0;bottom:0;width:13%;background:repeating-linear-gradient(90deg,#4b1427 0 14px,#79253b 15px 28px,#54182d 29px 42px);z-index:3;box-shadow:inset -12px 0 20px #170b16aa,inset 8px 0 12px #d56c6c33}
+.curtain.left{left:0;border-radius:0 0 55% 0}.curtain.right{right:0;border-radius:0 0 0 55%;transform:scaleX(-1)}
+.valance{position:absolute;z-index:4;top:0;left:8%;right:8%;height:55px;background:radial-gradient(ellipse at 50% 0,#b94b53,#651b31 72%);border-bottom:5px solid #d9aa58;border-radius:0 0 50% 50%;box-shadow:0 8px 15px #0007}
+.star{position:absolute;color:#ffe59b;text-shadow:0 0 12px #ffe49a;font-size:22px;animation:twinkle 2s infinite alternate}@keyframes twinkle{to{opacity:.35;transform:scale(.75)}}
+.tree{position:absolute;bottom:70px;font-size:clamp(58px,9vw,105px);filter:drop-shadow(0 8px 5px #0008);z-index:2}.tree.one{left:13%}.tree.two{right:13%}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:5;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#fff9 1px,transparent 1.7px);background-size:57px 57px,91px 91px;background-position:0 0,23px 30px;opacity:.45;animation:snowfall 14s linear infinite}@keyframes snowfall{to{background-position:0 300px,23px 330px}}
+.floor{position:absolute;bottom:0;height:23%;left:8%;right:8%;background:repeating-linear-gradient(90deg,#57313a 0 48px,#6e4145 49px 52px);border-top:7px solid #d7a34e;box-shadow:inset 0 12px 20px #1b0d18;z-index:1}
+.rug{position:absolute;bottom:5%;left:25%;right:25%;height:12%;background:#762538;border:4px solid #d7a34e;border-radius:50%;box-shadow:0 0 0 4px #48202c}
+.lights{position:absolute;top:62px;left:16%;right:16%;height:2px;background:#e8bd69;z-index:4;box-shadow:0 0 12px #ffe59b}
+#enemies{position:absolute;inset:80px 16% 20% 16%;z-index:6}
+.enemy{position:absolute;transform:translate(-50%,-50%);width:86px;height:104px;border:2px solid #f1cb76;border-radius:45% 45% 18px 18px;background:linear-gradient(#fff1d2,#b4d7b9);color:#29131d;display:grid;place-items:center;font-size:51px;cursor:pointer;filter:drop-shadow(0 8px 5px #0009);animation:appear .25s ease-out;user-select:none}
+.enemy:hover{filter:brightness(1.15) drop-shadow(0 8px 5px #0009)}.enemy .hp{position:absolute;bottom:-10px;left:8%;width:84%;height:7px;background:#321522;border:1px solid #f5d58a;border-radius:9px;overflow:hidden}.enemy .hp i{display:block;height:100%;background:#6dc66d;width:100%}
+.enemy .tag{position:absolute;top:-17px;font:11px Arial;color:#fff3c7;text-shadow:0 2px #24101b;white-space:nowrap}
+.enemy.thief{background:linear-gradient(#ffe6a2,#b87537)}.enemy.guard{background:linear-gradient(#d6e5ee,#617a91)}.enemy.swift{background:linear-gradient(#f7d4e7,#ad6c9a)}.enemy.wizard{background:linear-gradient(#d9c9ff,#7053a5)}
+.enemy.boss{width:130px;height:150px;font-size:78px;border-width:4px;background:linear-gradient(#ffedb1,#b77a38);box-shadow:0 0 24px #ffd66b99}
+#hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:7;background:#1b101bd9;border:1px solid #d6a553;border-radius:20px;padding:7px 14px;font-size:13px;text-align:center;white-space:nowrap}
+#bottom{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 16px;background:linear-gradient(#351a27,#1c111b);border-top:2px solid #9d713d}
+#message{align-self:center;color:#f8dfa3;font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.overlay{position:absolute;inset:0;z-index:20;background:#100914df;display:grid;place-items:center;padding:20px;text-align:center;backdrop-filter:blur(4px)}
+.panel{width:min(520px,100%);padding:28px 24px;border:3px solid #d3a451;border-radius:20px;background:linear-gradient(145deg,#592333,#251421 75%);box-shadow:0 15px 50px #000a}
+.panel h1{font-size:clamp(30px,6vw,48px);color:#ffe4a0;margin:5px 0 10px;text-shadow:0 3px #5b1c2d}.panel p{line-height:1.5;color:#f7dfba}.panel .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.shop{position:absolute;inset:0;z-index:15;background:#100914df;display:none;place-items:center;padding:18px;backdrop-filter:blur(4px)}.shop.show{display:grid}.shopbox{width:min(650px,100%);max-height:90%;overflow:auto;background:linear-gradient(145deg,#592333,#251421);border:3px solid #d3a451;border-radius:18px;padding:20px}
+.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.upgrade{border:1px solid #b9874c;border-radius:12px;padding:12px;background:#281622;text-align:center}.upgrade .ico{font-size:35px}.upgrade h3{margin:5px 0;color:#ffdf94;font-size:17px}.upgrade p{font:13px/1.4 Arial;color:#e8d5b9;min-height:54px}.upgrade button{width:100%;padding:8px 5px;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:650px){body{padding:4px}#app{border-radius:12px}header{align-items:flex-start;flex-direction:column}.stats{justify-content:flex-start}.stat{font-size:12px;padding:6px 8px}#stage{min-height:410px;height:68vh;max-height:590px}.curtain{width:10%}#enemies{inset:85px 11% 20%}.tree.one{left:10%}.tree.two{right:10%}.enemy{width:68px;height:86px;font-size:42px}#bottom{grid-template-columns:1fr}.actions{justify-content:center}.shopgrid{grid-template-columns:1fr}.upgrade p{min-height:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="brand">🎭 НОВОРІЧНИЙ ПЕРЕПОЛОХ</div><div class="stats"><div class="stat">🪙 <b id="coins">0</b></div><div class="stat">❤️ Театр: <b id="health">100</b>%</div><div class="stat">🎟️ Рівень: <b id="level">1</b>/10</div><div class="stat">👾 <b id="progress">0/8</b></div></div></header>
+<main id="stage">
+<div class="proscenium"></div><div class="valance"></div><div class="lights"></div><div class="curtain left"></div><div class="curtain right"></div>
+<div class="star" style="left:24%;top:18%">✦</div><div class="star" style="right:24%;top:22%;animation-delay:.7s">✧</div><div class="star" style="left:47%;top:15%;animation-delay:1.2s">✦</div>
+<div class="tree one">🎄</div><div class="tree two">🎄</div><div class="floor"></div><div class="rug"></div><div id="enemies"></div><div class="snow"></div>
+<div id="hint">Клікай по бешкетниках, щоб захистити театр!</div>
+<div class="overlay" id="menu"><div class="panel"><div style="font-size:54px">🎄✨🎭✨🎄</div><h1>Новорічний<br>переполох</h1><p>Бешкетники хочуть зірвати виставу! Захисти театр, збирай монетки, купуй покращення та переможи Короля бешкетників.</p><div class="row"><button id="play">ГРАТИ</button><button class="secondary" id="reset">Нова гра</button></div><p style="font-size:12px">Прогрес зберігається автоматично в цьому браузері.</p></div></div>
+<div class="overlay hidden" id="pause"><div class="panel"><div style="font-size:48px">⏸️</div><h1>Пауза</h1><p>Вистава зачекає. Перепочинь перед наступною атакою!</p><div class="row"><button id="resume">Продовжити</button><button class="secondary" id="pauseMenu">Головне меню</button></div></div></div>
+<div class="overlay hidden" id="result"><div class="panel"><div style="font-size:52px" id="resultIcon">🎉</div><h1 id="resultTitle">Рівень пройдено!</h1><p id="resultText"></p><div class="row"><button id="next">Далі</button><button class="secondary" id="resultMenu">Головне меню</button></div></div></div>
+<div class="shop" id="shop"><div class="shopbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="color:#ffdf94;margin:0">🛍️ Крамниця театру</h2><button class="secondary" id="closeShop">Повернутися</button></div><p>Поки крамниця відкрита, час зупинено. Монети: <b id="shopCoins">0</b></p><div class="shopgrid">
+<div class="upgrade"><div class="ico">🧤</div><h3>Чарівні рукавички</h3><p id="gloveDesc">Посилюють кожен клік.</p><b id="gloveLevel">Рівень 0</b><p id="gloveCost">Ціна: 20 🪙</p><button id="buyGlove">Покращити</button></div>
+<div class="upgrade"><div class="ico">❄️</div><h3>Сніжкомет</h3><p id="cannonDesc">Автоматично атакує бешкетників.</p><b id="cannonLevel">Рівень 0</b><p id="cannonCost">Ціна: 35 🪙</p><button id="buyCannon">Покращити</button></div>
+<div class="upgrade"><div class="ico">🛡️</div><h3>Захисний купол</h3><p id="shieldDesc">Зменшує шкоду театру.</p><b id="shieldLevel">Рівень 0</b><p id="shieldCost">Ціна: 30 🪙</p><button id="buyShield">Покращити</button></div>
+</div><p style="font-size:12px;color:#dfc69e">Кожне покращення можна купувати багато разів. На 10-му рівні кожне відкриває особливий ефект.</p></div></div>
+</main>
+<footer id="bottom"><div id="message">🎺 Вистава починається! Не дай бешкетникам зірвати свято.</div><div class="actions"><button id="shopBtn">🛍️ Крамниця</button><button class="secondary" id="pauseBtn">⏸ Пауза</button><button class="secondary" id="soundBtn">🔊 Звук: увімк.</button><button class="secondary" id="fullBtn">⛶ Екран</button></div></footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const defaults={coins:0,health:100,level:1,kills:0,glove:0,cannon:0,shield:0,won:false};
+let data={...defaults,...JSON.parse(localStorage.getItem('theatreSave')||'{}')};
+let active=false,paused=false,shopOpen=false,sound=true,spawnTimer=null,cannonTimer=null,enemies=[],bossSpawned=false,levelKills=0,needed=8,fx=null;
+const names={thief:'Злодій',guard:'Захищений',swift:'Спритний',wizard:'Чаклун',boss:'Король бешкетників'};
+const types={
+ thief:{emoji:'🦹',hp:1,speed:1.25,coins:12,damage:9},
+ guard:{emoji:'🛡️',hp:4,speed:.48,coins:15,damage:12},
+ swift:{emoji:'🏃',hp:1,speed:1.8,coins:13,damage:8},
+ wizard:{emoji:'🧙',hp:2,speed:.7,coins:18,damage:13},
+ boss:{emoji:'👑',hp:24,speed:.35,coins:150,damage:24}
+};
+function save(){localStorage.setItem('theatreSave',JSON.stringify(data));}
+function ui(){ $('coins').textContent=data.coins;$('health').textContent=data.health;$('level').textContent=data.level;$('progress').textContent=levelKills+'/'+needed; $('shopCoins').textContent=data.coins; }
+function msg(t){$('message').textContent=t}
+function beep(f=520,d=.07){if(!sound)return;try{const c=fx||(fx=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function cost(key){return Math.floor(({glove:20,cannon:35,shield:30}[key])*Math.pow(1.48,data[key]));}
+function updateShop(){
+ for(const k of ['glove','cannon','shield']){$(k+'Level').textContent='Рівень '+data[k];$(k+'Cost').textContent='Ціна: '+cost(k)+' 🪙';$('buy'+k[0].toUpperCase()+k.slice(1)).disabled=data.coins<cost(k);}
+ $('gloveDesc').textContent=data.glove>=10?'ФІНАЛЬНИЙ ЕФЕКТ: кожен 5-й клік завдає потрійної шкоди.':'Сила кліку: '+(1+data.glove)+' од. На 10-му рівні — критичний удар.';
+ $('cannonDesc').textContent=data.cannon>=10?'ФІНАЛЬНИЙ ЕФЕКТ: подвійний залп по двох цілях.':'Автоматична атака кожні '+Math.max(1.1,3-data.cannon*.16).toFixed(1)+' с. На 10-му рівні — подвійний залп.';
+ $('shieldDesc').textContent=data.shield>=10?'ФІНАЛЬНИЙ ЕФЕКТ: раз на 30 с купол блокує всю шкоду.':'Зменшує шкоду на '+Math.min(70,data.shield*6)+'%. На 10-му рівні — повний захист на короткий час.';
+}
+function buy(k){let c=cost(k);if(data.coins<c)return;data.coins-=c;data[k]++;beep(760,.13);updateShop();ui();save();msg('✨ Покращення придбано!');}
+$('buyGlove').onclick=()=>buy('glove');$('buyCannon').onclick=()=>buy('cannon');$('buyShield').onclick=()=>buy('shield');
+function pauseTimers(){clearTimeout(spawnTimer);clearInterval(cannonTimer)}
+function start(){if(data.won){data={...defaults};save()}active=true;paused=false;$('menu').classList.add('hidden');$('pause').classList.add('hidden');$('result').classList.add('hidden');beginLevel();}
+function beginLevel(){pauseTimers();enemies=[];$('enemies').innerHTML='';levelKills=0;bossSpawned=false;needed=8+(data.level-1)*3;ui();msg('Рівень '+data.level+': зупини бешкетників!');active=true;paused=false;
+ if(data.level===10){needed=1;spawnBoss();}else scheduleSpawn();
+ cannonTimer=setInterval(cannonAttack,Math.max(850,3000-data.cannon*160));
+}
+function scheduleSpawn(){if(!active||paused||shopOpen)return;spawnTimer=setTimeout(()=>{spawnEnemy();scheduleSpawn()},Math.max(850,2300-data.level*110));}
+function spawnBoss(){if(bossSpawned)return;bossSpawned=true;spawnEnemy('boss');}
+function spawnEnemy(force){if(!active||paused||shopOpen)return;let pool=['thief'];if(data.level>=2)pool.push('guard');if(data.level>=4)pool.push('swift');if(data.level>=5)pool.push('wizard');let type=force||pool[Math.floor(Math.random()*pool.length)];let cfg=types[type],hp=cfg.hp+(type==='boss'?Math.floor(data.level/2):Math.floor(data.level/4));let el=document.createElement('div');el.className='enemy '+type+(type==='boss'?' boss':'');el.innerHTML='<span class="tag">'+names[type]+'</span><span>'+cfg.emoji+'</span><span class="hp"><i></i></span>';let x=12+Math.random()*76,y=30+Math.random()*48;el.style.left=x+'%';el.style.top=y+'%';$('enemies').appendChild(el);let e={type,el,hp,max:hp,x,y,age:0,armor:type==='guard'?Math.max(1,Math.ceil(hp*.55)):0,stolen:false};enemies.push(e);el.onclick=ev=>{ev.stopPropagation();hit(e)};e.move=setInterval(()=>move(e),650);e.escape=setTimeout(()=>escape(e),type==='boss'?60000:Math.max(4800,10000-data.level*350)/(cfg.speed));}
+function move(e){if(!active||paused||shopOpen)return;e.age++;if(e.type==='swift'||e.type==='thief'){e.x=Math.max(8,Math.min(92,e.x+(Math.random()-.5)*(e.type==='swift'?28:13)));e.y=Math.max(18,Math.min(75,e.y+(Math.random()-.5)*17));e.el.style.left=e.x+'%';e.el.style.top=e.y+'%';}if(e.type==='wizard'&&e.age%4===0){wizardSpell()}}
+function wizardSpell(){let loss=data.shield>=10&&Math.random()<.35?0:Math.max(2,Math.round(7*(1-Math.min(.7,data.shield*.06))));if(data.shield>=10&&Math.random()<.2)loss=0;data.health=Math.max(0,data.health-loss);msg('🔮 Чаклун наклав закляття! Театр втратив '+loss+' здоров’я.');beep(220,.2);ui();save();checkLoss()}
+function hit(e){if(!active||paused||shopOpen)return;let dmg=1+data.glove;if(data.glove>=10&&Math.random()<.2)dmg*=3;if(e.armor>0){e.armor-=dmg;if(e.armor<0){e.hp-=Math.abs(e.armor);e.armor=0}msg('🛡️ Броня тріщить! '+names[e.type]);}else e.hp-=dmg;beep(500+Math.random()*180,.05);e.el.querySelector('.hp i').style.width=Math.max(0,e.hp/e.max*100)+'%';if(e.hp<=0)defeat(e);}
+function defeat(e){removeEnemy(e);let reward=types[e.type].coins+(data.level-1)*2;data.coins+=reward;levelKills++;if(e.type==='boss'){data.won=true;save();ui();showResult(true,'Король переможений! Театр урятовано, а свято може починатися!');return}ui();save();msg('✨ '+names[e.type]+' переможений! +'+reward+' монет');if(levelKills>=needed)showResult(false,'Усі бешкетники цього рівня переможені!');}
+function removeEnemy(e){clearInterval(e.move);clearTimeout(e.escape);e.el.remove();enemies=enemies.filter(x=>x!==e)}
+function escape(e){if(!enemies.includes(e))return;removeEnemy(e);let loss=Math.max(3,Math.round(types[e.type].damage*(1-Math.min(.7,data.shield*.06))));if(e.type==='thief'){let stolen=Math.min(data.coins,Math.max(5,Math.floor(data.coins*.06)));data.coins-=stolen;msg('🦹 Злодій утік і вкрав '+stolen+' монет!');}else{data.health=Math.max(0,data.health-loss);msg('💥 '+names[e.type]+' утік! Театр втратив '+loss+' здоров’я.')}ui();save();checkLoss()}
+function cannonAttack(){if(!active||paused||shopOpen||!data.cannon||!enemies.length)return;let target=enemies[0];let dmg=1+Math.floor(data.cannon/3);hit(target);if(data.cannon>=10&&enemies[1])hit(enemies[1]);}
+function checkLoss(){if(data.health<=0){active=false;pauseTimers();$('resultIcon').textContent='🎭';$('resultTitle').textContent='Виставу зірвано';$('resultText').textContent='Здоров’я театру закінчилося. Можеш повторити рівень або повернутися в меню.';$('next').textContent='Повторити рівень';$('result').classList.remove('hidden');}}
+function showResult(win,text){active=false;pauseTimers();$('resultIcon').textContent=win?'🎉':'⭐';$('resultTitle').textContent=win?'Свято врятовано!':'Рівень пройдено!';$('resultText').textContent=text;$('next').textContent=win?'Зіграємо ще раз':'Наступний рівень';$('result').classList.remove('hidden');}
+$('next').onclick=()=>{ $('result').classList.add('hidden');if(data.won){data={...defaults};save();$('menu').classList.remove('hidden');ui();return}if(data.health<=0){data.health=100;data.coins=Math.max(0,data.coins);save()}else data.level=Math.min(10,data.level+1);save();beginLevel()};
+$('resultMenu').onclick=()=>{$('result').classList.add('hidden');active=false;$('menu').classList.remove('hidden')};
+$('play').onclick=()=>start();
+$('reset').onclick=()=>{data={...defaults};save();ui();start()};
+$('pauseBtn').onclick=()=>{if(!active||paused||shopOpen)return;paused=true;pauseTimers();$('pause').classList.remove('hidden')};
+$('resume').onclick=()=>{paused=false;$('pause').classList.add('hidden');scheduleSpawn();cannonTimer=setInterval(cannonAttack,Math.max(850,3000-data.cannon*160))};
+$('pauseMenu').onclick=()=>{$('pause').classList.add('hidden');active=false;pauseTimers();$('menu').classList.remove('hidden')};
+$('shopBtn').onclick=()=>{if(!active||paused)return;shopOpen=true;pauseTimers();$('shop').classList.add('show');updateShop()};
+$('closeShop').onclick=()=>{shopOpen=false;$('shop').classList.remove('show');scheduleSpawn();cannonTimer=setInterval(cannonAttack,Math.max(850,3000-data.cannon*160))};
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Звук: увімк.':'🔇 Звук: вимк.';beep()};
+$('fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&!paused&&!shopOpen)$('pauseBtn').click()});
+ui();updateShop();
+})();
+</script>
+</body></html>
